@@ -1,4 +1,4 @@
-import { Megaphone, Plus, X } from 'lucide-react'
+import { Megaphone, Plus, Trash2, X } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import type { DemoUser } from '../../types/auth'
 import type { Commit, Workspace } from '../../types/workspace'
@@ -69,6 +69,7 @@ export function NoticesView({ user, workspace, commit }: NoticesViewProps) {
                 <p className="p-meta">
                   {notice.author} · {formatDate(notice.date)}
                 </p>
+                {user.role === 'admin' && <button className="p-button p-button-short tone-danger" onClick={() => commit(`Eliminó el aviso «${notice.title}»`, (current) => ({ ...current, notices: current.notices.filter((item) => item.id !== notice.id) }))}><Trash2 size={14} /> Borrar</button>}
               </div>
             </article>
           ))

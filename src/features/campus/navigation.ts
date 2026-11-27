@@ -33,6 +33,7 @@ export type CampusPageId =
   | AiSectionId
   | CommunitySectionId
   | 'reports'
+  | 'messaging'
   | 'tutor'
   | 'settings'
 
@@ -64,6 +65,7 @@ const attendanceView: CampusViewItem = { id: 'attendance', label: 'Asistencia', 
 const calendarView: CampusViewItem = { id: 'calendar', label: 'Calendario', icon: CalendarDays }
 const noticesView: CampusViewItem = { id: 'notices', label: 'Avisos', icon: Megaphone }
 const reportsView: CampusViewItem = { id: 'reports', label: 'Reportes', icon: ChartNoAxesColumnIncreasing }
+const messagingView: CampusViewItem = { id: 'messaging', label: 'Mensajería', icon: MessageSquare }
 const manageView: CampusViewItem = { id: 'manage', label: 'Administración', icon: Settings2 }
 const tutorView: CampusViewItem = { id: 'tutor', label: 'Tutor de estudio', icon: Sparkles }
 const settingsView: CampusViewItem = { id: 'settings', label: 'Configuración', icon: Settings }
@@ -144,6 +146,7 @@ export const navTreeByRole: Record<DemoRole, CampusNavNode[]> = {
   coordinator: [
     itemNode(homeView),
     itemNode(reportsView),
+    itemNode(messagingView),
     itemNode(learningView),
     itemNode(activitiesView),
     itemNode(attendanceView),
@@ -157,6 +160,7 @@ export const navTreeByRole: Record<DemoRole, CampusNavNode[]> = {
     itemNode(manageView),
     groupNode(aiGroup),
     itemNode(reportsView),
+    itemNode(messagingView),
     itemNode(learningView),
     itemNode(activitiesView),
     itemNode(attendanceView),

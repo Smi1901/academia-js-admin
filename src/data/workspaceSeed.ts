@@ -11,7 +11,7 @@ export function createInitialWorkspace(): Workspace {
         group: 'Ing. de Sistemas · Ciclo IV',
         teacher: 'Mateo Salazar',
         color: 'teal',
-        description: 'Diseña circuitos con compuertas lógicas, sensores digitales, PWM y telemetría básica en ESP32.',
+        description: 'Diseña circuitos con compuertas lógicas, sensores digitales, PWM y telemetría básica en ESP32.', period: '2026-II', startDate: dateAt(-20), endDate: dateAt(45),
       },
       {
         id: 'fpga',
@@ -20,7 +20,7 @@ export function createInitialWorkspace(): Workspace {
         group: 'Ing. de Sistemas · Ciclo V',
         teacher: 'Carlos Huamán',
         color: 'teal',
-        description: 'Implementa máquinas de estado, sumadores combinacionales y síntesis de hardware programable.',
+        description: 'Implementa máquinas de estado, sumadores combinacionales y síntesis de hardware programable.', period: '2026-II', startDate: dateAt(-10), endDate: dateAt(55),
       },
       {
         id: 'math',
@@ -29,7 +29,7 @@ export function createInitialWorkspace(): Workspace {
         group: 'Ing. de Sistemas · Ciclo III',
         teacher: 'Mateo Salazar',
         color: 'gold',
-        description: 'Resuelve sistemas lineales por Gauss-Jordan, transformaciones y autovalores aplicados a ML.',
+        description: 'Resuelve sistemas lineales por Gauss-Jordan, transformaciones y autovalores aplicados a ML.', period: '2026-II', startDate: dateAt(-25), endDate: dateAt(40),
       },
       {
         id: 'calculus',
@@ -38,7 +38,7 @@ export function createInitialWorkspace(): Workspace {
         group: 'Ing. de Sistemas · Ciclo IV',
         teacher: 'Elena Quispe',
         color: 'gold',
-        description: 'Modela gradientes, jacobianos y descenso de gradiente para funciones de pérdida en IA.',
+        description: 'Modela gradientes, jacobianos y descenso de gradiente para funciones de pérdida en IA.', period: '2026-II', startDate: dateAt(-15), endDate: dateAt(50),
       },
       {
         id: 'language',
@@ -47,7 +47,7 @@ export function createInitialWorkspace(): Workspace {
         group: 'Ing. de Sistemas · Ciclo VI',
         teacher: 'Mateo Salazar',
         color: 'blue',
-        description: 'Construye aplicaciones modulares con React Router, contratos tipados, hooks y consumo de APIs REST.',
+        description: 'Construye aplicaciones modulares con React Router, contratos tipados, hooks y consumo de APIs REST.', period: '2026-II', startDate: dateAt(-5), endDate: dateAt(65),
       },
       {
         id: 'nestjs',
@@ -56,7 +56,7 @@ export function createInitialWorkspace(): Workspace {
         group: 'Ing. de Sistemas · Ciclo VI',
         teacher: 'Sofía Alarcón',
         color: 'blue',
-        description: 'Desacopla casos de uso, puertos, adaptadores PostgreSQL y colas de eventos en servicios escalables.',
+        description: 'Desacopla casos de uso, puertos, adaptadores PostgreSQL y colas de eventos en servicios escalables.', period: '2026-II', startDate: dateAt(-5), endDate: dateAt(65),
       },
       {
         id: 'algorithms-cpp',
@@ -65,7 +65,7 @@ export function createInitialWorkspace(): Workspace {
         group: 'Ing. de Sistemas · Ciclo IV',
         teacher: 'Carlos Huamán',
         color: 'teal',
-        description: 'Domina árboles balanceados, Dijkstra, programación dinámica y análisis de complejidad Big-O.',
+        description: 'Domina árboles balanceados, Dijkstra, programación dinámica y análisis de complejidad Big-O.', period: '2026-II', startDate: dateAt(-20), endDate: dateAt(45),
       },
     ],
     activities: [
@@ -130,14 +130,14 @@ export function createInitialWorkspace(): Workspace {
         title: 'Laboratorio ESP32 y compuertas digitales',
         date: dateAt(2),
         time: '09:00',
-        location: 'Laboratorio de Hardware 204',
+        location: 'Laboratorio de Hardware 204', audience: 'Todos los estudiantes',
       },
       {
         id: 'families-event',
         title: 'Code Review: NestJS y React 19',
         date: dateAt(6),
         time: '16:30',
-        location: 'Sala de Sistemas B',
+        location: 'Sala de Sistemas B', audience: 'Docentes y coordinación',
       },
     ],
     attendance: [
@@ -149,6 +149,14 @@ export function createInitialWorkspace(): Workspace {
       { id: 'student', name: 'Valentina Ríos', group: 'Ing. de Sistemas · Ciclo III' },
       { id: 'sofia', name: 'Sofía Mendoza', group: 'Ing. de Sistemas · Ciclo III' },
       { id: 'diego', name: 'Diego Torres', group: 'Ing. de Sistemas · Ciclo IV' },
+    ],
+    accessRequests: [
+      { id: 'request-1', name: 'Lucía Paredes', email: 'lucia.paredes@example.com', requestedRole: 'student', roleLabel: 'Estudiante', group: 'Ing. de Sistemas · Ciclo III', status: 'pending', requestedAt: dateAt(-1) },
+      { id: 'request-2', name: 'Álvaro Mendoza', email: 'alvaro.mendoza@example.com', requestedRole: 'teacher', roleLabel: 'Docente', group: 'Ing. de Sistemas · Ciclo IV', status: 'pending', requestedAt: dateAt(-2) },
+    ],
+    periods: [
+      { id: 'period-2026-ii', name: 'Periodo académico 2026-II', startDate: dateAt(-30), endDate: dateAt(60), status: 'active' },
+      { id: 'period-2026-i', name: 'Periodo académico 2026-I', startDate: dateAt(-180), endDate: dateAt(-40), status: 'closed' },
     ],
     progress: {
       science: { enrolled: true, lessons: ['circuit-basics'] },

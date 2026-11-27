@@ -17,6 +17,21 @@ export type Course = {
   teacher: string
   color: 'teal' | 'gold' | 'blue'
   description: string
+  period?: string
+  startDate?: string
+  endDate?: string
+}
+
+export type AccessRequest = {
+  id: string
+  name: string
+  email: string
+  requestedRole: 'student' | 'teacher' | 'coordinator'
+  roleLabel: string
+  group: string
+  status: 'pending' | 'approved' | 'rejected'
+  requestedAt: string
+  credentialsIssued?: boolean
 }
 
 export type Activity = {
@@ -51,6 +66,7 @@ export type CalendarEvent = {
   date: string
   time: string
   location: string
+  audience?: string
 }
 
 export const attendanceStatuses = ['Presente', 'Tardanza', 'Ausente', 'Justificada'] as const
@@ -83,6 +99,8 @@ export type Workspace = {
   events: CalendarEvent[]
   attendance: Attendance[]
   students: Student[]
+  accessRequests?: AccessRequest[]
+  periods?: { id: string; name: string; startDate: string; endDate: string; status: 'active' | 'closed' }[]
   progress: LearningProgress
   audit: AuditRecord[]
 }

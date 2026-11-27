@@ -728,3 +728,8 @@
     transition: none !important;
   }
 }
+
+.ai-layer-col--active { border-color: var(--accent-fill); box-shadow: 0 0 0 1px var(--accent-fill), 0 0 22px color-mix(in srgb, var(--accent-fill) 25%, transparent); animation: ai-layer-pulse 900ms ease-in-out infinite alternate; }
+@keyframes ai-layer-pulse { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.ai-data-contract { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-tonal); }
+@media (prefers-reduced-motion: reduce) { .ai-layer-col--active { animation: none; } }

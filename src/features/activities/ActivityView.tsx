@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, Check, ClipboardList, FileText, Plus, X } from 'lucide-react'
+import { BookOpen, CalendarDays, Check, ClipboardList, FileText, Plus, Trash2, X } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import type { DemoUser } from '../../types/auth'
 import type { Activity, Commit, Submission, Workspace } from '../../types/workspace'
@@ -23,6 +23,7 @@ export function ActivityView({ user, workspace, commit }: ActivityViewProps) {
   const [adding, setAdding] = useState(false)
   const staff = user.role === 'teacher' || user.role === 'admin'
   const student = user.role === 'student'
+  const admin = user.role === 'admin'
   const active = workspace.activities.find((activity) => activity.id === activeId)
   const activities = workspace.activities
     .filter((activity) => !courseFilter || activity.courseId === courseFilter)
@@ -210,6 +211,7 @@ export function ActivityView({ user, workspace, commit }: ActivityViewProps) {
               <CalendarDays size={15} /> Entrega el {formatDate(active.due, { day: 'numeric', month: 'long' })}
             </p>
             <p className="p-long-text">{active.instructions}</p>
+            {admin && <button className="p-button p-button-short tone-danger" onClick={() => { if (!window.confirm('¿Eliminar esta actividad?')) return; commit(`Eliminó la actividad «${active.title}»`, (current) => ({ ...current, activities: current.activities.filter((item) => item.id !== active.id), submissions: current.submissions.filter((item) => item.activityId !== active.id) })); setActiveId(undefined) }}><Trash2 size={15} /> Eliminar actividad</button>}
             {student &&
               (currentSubmission?.score !== undefined ? (
                 <div className="p-feedback">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Users } from 'lucide-react'
+import { Plus, Trash2, Users } from 'lucide-react'
 import { LoadingMark } from '../../components/ui/LoadingMark'
 import { createInitialCommunityState } from '../../data/communitySeed'
 import { communityService } from '../../services'
@@ -7,6 +7,7 @@ import type { DemoUser } from '../../types/auth'
 import type { CommunityMessage, CommunityState } from '../../types/community'
 import type { Commit } from '../../types/workspace'
 import { createId } from '../../utils/id'
+import { useState as useLocalState, type FormEvent } from 'react'
 import type { CommunitySectionId } from '../campus/navigation'
 import { DiscoverCommunitiesSubmodule } from './DiscoverCommunitiesSubmodule'
 import { MyCommunitiesSubmodule } from './MyCommunitiesSubmodule'
@@ -35,6 +36,7 @@ export function CommunityView({ user, section, onNavigateSection, commit, notify
   const [state, setState] = useState<CommunityState>(createInitialCommunityState)
   const [loaded, setLoaded] = useState(false)
   const [sending, setSending] = useState(false)
+  const [creatingGroup, setCreatingGroup] = useLocalState(false)
   const shouldPersistRef = useRef(false)
 
   useEffect(() => {
@@ -95,6 +97,23 @@ export function CommunityView({ user, section, onNavigateSection, commit, notify
     })
     commit(`Salió del grupo «${target.name}»`, (ws) => ws)
     notify(`Saliste de «${target.name}».`)
+  }
+
+  function createGroup(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    const name = String(data.get('name') ?? '').trim()
+    const description = String(data.get('description') ?? '').trim()
+    if (!name || !description) return
+    updateState((current) => ({ ...current, groups: [...current.groups, { id: createId(), name, category: 'frameworks', categoryLabel: 'Frameworks y Arquitectura', description, tags: ['Nuevo'], memberCount: 0, onlineCount: 0, mentorName: user.name, pinnedNote: 'Grupo creado por administración', joined: true, messages: [] }] }))
+    setCreatingGroup(false)
+    notify(`Comunidad «${name}» creada y asignada a ${user.name}.`)
+  }
+  function deleteGroup(groupId: string) {
+    const target = state.groups.find((group) => group.id === groupId)
+    if (!target || !window.confirm(`¿Eliminar «${target.name}»?`)) return
+    updateState((current) => ({ ...current, groups: current.groups.filter((group) => group.id !== groupId), activeGroupId: current.activeGroupId === groupId ? (current.groups.find((group) => group.id !== groupId)?.id ?? '') : current.activeGroupId }))
+    notify(`Comunidad «${target.name}» eliminada.`)
   }
 
   function handleOpenChat(groupId: string) {
@@ -161,6 +180,11 @@ export function CommunityView({ user, section, onNavigateSection, commit, notify
         </div>
       </header>
 
+      {user.role === 'admin' && <section className="p-card p-report p-community-admin">
+        <div className="p-card-head"><div><h2>Administrar comunidades</h2><p className="p-meta">Crea espacios, asigna un mentor y retira grupos que ya no estén activos.</p></div><button className="p-button p-button-primary" onClick={() => setCreatingGroup(!creatingGroup)}>{creatingGroup ? 'Cancelar' : 'Nueva comunidad'} <Plus size={15} /></button></div>
+        {creatingGroup && <form className="p-form" onSubmit={createGroup}><label>Nombre<input name="name" required placeholder="Club de análisis estadístico" /></label><label>Descripción<textarea name="description" required rows={2} /></label><button className="p-button p-button-primary">Crear y asignar</button></form>}
+        <div className="p-community-admin-list">{state.groups.map((group) => <div className="p-audit-row" key={group.id}><div className="p-list-copy"><strong>{group.name}</strong><small>{group.mentorName} · {group.memberCount} miembros</small></div><button className="p-button p-button-short tone-danger" onClick={() => deleteGroup(group.id)}><Trash2 size={14} /> Eliminar</button></div>)}</div>
+      </section>}
       {section === 'community-discover' && (
         <DiscoverCommunitiesSubmodule
           groups={state.groups}

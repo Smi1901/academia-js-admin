@@ -14,6 +14,7 @@ import { CommunityView } from '../../community/CommunityView'
 import { NoticesView } from '../../community/NoticesView'
 import Learning from '../../learning/Learning'
 import { ManageView } from '../../management/ManageView'
+import { MessagingView } from '../../management/MessagingView'
 import { ReportsView } from '../../management/ReportsView'
 import { SettingsView } from '../../settings/SettingsView'
 import Tutor from '../../tutor/Tutor'
@@ -158,6 +159,7 @@ export function CampusShell({ notice, onNotify }: CampusShellProps) {
     'community-discover': renderCommunitySection('community-discover'),
     'community-mine': renderCommunitySection('community-mine'),
     reports: <ReportsView workspace={workspace} />,
+    messaging: <MessagingView user={user} workspace={workspace} commit={commit} />,
     tutor: <Tutor user={user} />,
     settings: <SettingsView notify={(message) => onNotify(message)} />,
   }[currentView.id]

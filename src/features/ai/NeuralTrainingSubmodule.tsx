@@ -80,6 +80,8 @@ export function NeuralTrainingSubmodule({
   onSaveTrainedModel,
 }: NeuralTrainingSubmoduleProps) {
   const [selectedId, setSelectedId] = useState<string>(() => state.neurons[0]?.id ?? '')
+  const [inputSource, setInputSource] = useState('Repositorio de ejercicios matemáticos')
+  const [outputFormat, setOutputFormat] = useState('Explicación paso a paso')
 
   const selectedNeuron: NeuronNode | undefined =
     state.neurons.find((node) => node.id === selectedId) ?? state.neurons[0]
@@ -100,6 +102,7 @@ export function NeuralTrainingSubmodule({
   const blockedLayer = neuronsByLayer.find((layer) => layer.nodes.every((node) => !node.enabled))
   const canTrain = !blockedLayer && state.currentEpoch < state.hyperparams.targetEpochs
 
+  const activeLayerIndex = state.status === 'training' ? state.currentEpoch % layerMeta.length : -1
   const positionedNodes = useMemo(() => {
     const map = new Map<string, { x: number; y: number; node: NeuronNode }>()
     neuronsByLayer.forEach((layer) => {
@@ -379,7 +382,7 @@ export function NeuralTrainingSubmodule({
 
           <div className="ai-layers-grid" aria-label="Control por capa neuronal">
             {neuronsByLayer.map((layer) => (
-              <div className="ai-layer-col" key={layer.id}>
+              <div className={`ai-layer-col${activeLayerIndex === layerMeta.findIndex((item) => item.id === layer.id) ? ' ai-layer-col--active' : ''}`} key={layer.id}>
                 <header>
                   <span>{layer.short}</span>
                   <span>
@@ -476,6 +479,24 @@ export function NeuralTrainingSubmodule({
             </div>
             <div className="ai-domain-box">
               <small>{activeDomainMeta.description}</small>
+            </div>
+            <div className="ai-hyper-grid ai-data-contract">
+              <label>Datos de entrenamiento
+                <select value={inputSource} onChange={(event) => setInputSource(event.target.value)}>
+                  <option>Repositorio de ejercicios matemáticos</option>
+                  <option>Ejercicios de programación</option>
+                  <option>Información estadística para coordinación</option>
+                  <option>Eventos de progreso institucional</option>
+                </select>
+              </label>
+              <label>Formato de salida
+                <select value={outputFormat} onChange={(event) => setOutputFormat(event.target.value)}>
+                  <option>Explicación paso a paso</option>
+                  <option>JSON estructurado</option>
+                  <option>Reporte ejecutivo</option>
+                  <option>Recomendaciones pedagógicas</option>
+                </select>
+              </label>
             </div>
             <button
               type="button"

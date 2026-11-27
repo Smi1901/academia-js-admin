@@ -1,3 +1,4 @@
+import { Trash2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import type { DemoUser } from '../../types/auth'
 import { attendanceStatuses, type AttendanceStatus, type Commit, type Workspace } from '../../types/workspace'
@@ -39,6 +40,7 @@ export function AttendanceView({ user, workspace, commit }: AttendanceViewProps)
           <p>Registro diario de los estudiantes del aula.</p>
         </div>
         <div className="p-heading-actions">
+          {user.role === 'admin' && <button type="button" className="p-button p-button-short tone-danger" onClick={() => commit(`Borró la asistencia del ${formatDate(day)}`, (current) => ({ ...current, attendance: current.attendance.filter((record) => record.date !== day) }))}><Trash2 size={14} /> Borrar día</button>}
           <label className="p-heading-control">
             <span>Fecha</span>
             <input

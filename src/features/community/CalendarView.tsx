@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronLeft, ChevronRight, Clock3, MapPin, Plus, X } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, Clock3, MapPin, Plus, Trash2, X } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import type { DemoUser } from '../../types/auth'
 import type { Commit, Workspace } from '../../types/workspace'
@@ -42,10 +42,11 @@ export function CalendarView({ user, workspace, commit }: CalendarViewProps) {
     const form = new FormData(event.currentTarget)
     const title = String(form.get('title') ?? '').trim()
     const location = String(form.get('location') ?? '').trim()
+    const audience = String(form.get('audience') ?? 'Todos los estudiantes').trim()
     const date = String(form.get('date') ?? '')
     const time = String(form.get('time') ?? '')
     if (!title || !date || !time || !location) return
-    const item = { id: createId(), title, date, time, location }
+    const item = { id: createId(), title, date, time, location, audience }
     commit(`Programó «${title}»`, (current) => ({ ...current, events: [...current.events, item] }))
     setMonth(date.slice(0, 7))
     setSelected(date)
@@ -86,6 +87,10 @@ export function CalendarView({ user, workspace, commit }: CalendarViewProps) {
           <label>
             Lugar
             <input name="location" required maxLength={100} />
+          </label>
+          <label>
+            Público objetivo
+            <select name="audience"><option>Todos los estudiantes</option><option>Docentes y coordinación</option><option>Bloque específico</option></select>
           </label>
           <button className="p-button p-button-primary" type="submit">
             Guardar evento
@@ -161,8 +166,9 @@ export function CalendarView({ user, workspace, commit }: CalendarViewProps) {
                 <Clock3 size={15} /> {event.time}
               </p>
               <p className="p-meta">
-                <MapPin size={15} /> {event.location}
+                <MapPin size={15} /> {event.location} · {event.audience ?? 'Todos'}
               </p>
+              {user.role === 'admin' && <button className="p-button p-button-short tone-danger" onClick={() => commit(`Eliminó el evento «${event.title}»`, (current) => ({ ...current, events: current.events.filter((item) => item.id !== event.id) }))}><Trash2 size={14} /> Borrar</button>}
             </article>
           ))}
           {activeActivities.map((activity) => (
